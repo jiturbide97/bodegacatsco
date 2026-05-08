@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bodega-cream: #fdf6e3;
+  --bodega-sun: #f4a261;
+  --bodega-tomato: #e76f51;
+  --bodega-ink: #1d1b1a;
+  --bodega-mint: #a8dadc;
+  --bodega-night: #264653;
+}
+
+html,
+body {
+  background-color: var(--bodega-cream);
+  color: var(--bodega-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Leaflet sets its own z-index high; keep it below our nav */
+.leaflet-container {
+  z-index: 0;
+}
+
+/* Subtle paper texture using a CSS gradient */
+.paper-bg {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(231, 111, 81, 0.06) 0, transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(168, 218, 220, 0.08) 0, transparent 40%);
+}
+
+/* Sticker-style button */
+.btn-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  border: 2px solid var(--bodega-ink);
+  border-radius: 9999px;
+  background: var(--bodega-sun);
+  color: var(--bodega-ink);
+  box-shadow: 4px 4px 0 0 var(--bodega-ink);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.btn-sticker:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 var(--bodega-ink);
+}
+.btn-sticker:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--bodega-ink);
+}
+.btn-sticker--ghost {
+  background: var(--bodega-cream);
+}
+.btn-sticker--mint {
+  background: var(--bodega-mint);
+}
+
+/* Stamp slot styling */
+.stamp-slot {
+  aspect-ratio: 1 / 1;
+  border: 2px dashed rgba(29, 27, 26, 0.3);
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.5);
+  transition: transform 200ms ease;
+}
+.stamp-slot--collected {
+  border-style: solid;
+  border-color: var(--bodega-ink);
+  background: var(--bodega-sun);
+  box-shadow: 3px 3px 0 0 var(--bodega-ink);
+}
+.stamp-slot--collected:hover {
+  transform: rotate(-2deg) scale(1.03);
+}
