@@ -1,114 +1,218 @@
-"use client";
-
-import Link from "next/link";
-import CatAvatar from "@/components/CatAvatar";
-import { locations } from "@/lib/locations";
-import { useProfileStore } from "@/lib/store";
-import { useEffect, useState } from "react";
-
 export default function HomePage() {
-  // Guard against SSR hydration mismatch on persisted state
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const stamps = useProfileStore((s) => s.stamps);
-  const profile = useProfileStore((s) => s.profile);
-  const collected = mounted ? stamps.length : 0;
-  const total = locations.length;
-  const allCollected = mounted && collected === total && total > 0;
-
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-24">
-      {/* Hero */}
-      <section className="grid items-center gap-10 py-12 md:grid-cols-2 md:py-20">
-        <div>
-          <p className="mb-3 inline-block rounded-full border-2 border-bodega-ink/20 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-widest text-bodega-ink/70">
-            A NYC Project
-          </p>
-          <h1 className="font-display text-5xl font-extrabold leading-[1.05] tracking-tight md:text-7xl">
-            Bodega Cats
-            <br />
-            <span className="text-bodega-tomato">Collective</span>
-          </h1>
-          <p className="mt-5 max-w-lg text-lg text-bodega-ink/80">
-            A love letter to the cats behind the counter. Visit bodegas across
-            the five boroughs, collect a stamp at each one, and unlock something
-            special when your booklet is full.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/map" className="btn-sticker">
-              Explore the map →
-            </Link>
-            <Link href="/customize" className="btn-sticker btn-sticker--ghost">
-              Customize your cat
-            </Link>
-          </div>
-        </div>
+    <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-2xl flex-col items-center justify-center px-4 pb-16 text-center">
+      <p className="mb-4 inline-block rounded-full border-2 border-bodega-ink/20 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-widest text-bodega-ink/70">
+        Bodega Cats Collective
+      </p>
 
-        <div className="relative">
-          <div className="absolute -inset-4 rounded-[2rem] bg-bodega-mint/40" aria-hidden />
-          <div className="relative flex items-center justify-center rounded-[2rem] border-2 border-bodega-ink bg-white p-6 shadow-sticker">
-            <CatAvatar
-              size={260}
-              config={mounted ? profile.avatar : undefined}
-            />
-          </div>
+      <div className="relative">
+        <div
+          className="absolute -inset-6 rounded-[2rem] bg-bodega-mint/40"
+          aria-hidden
+        />
+        <div className="relative flex items-center justify-center rounded-[2rem] border-2 border-bodega-ink bg-white p-8 shadow-sticker">
+          <SleepingCat size={240} />
         </div>
-      </section>
+      </div>
 
-      {/* Progress */}
-      <section className="mt-6 rounded-3xl border-2 border-bodega-ink bg-white p-6 shadow-sticker md:p-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-bodega-ink/60">
-              Your collection
-            </p>
-            <h2 className="font-display text-3xl font-bold">
-              {collected} of {total} stamps
-            </h2>
-          </div>
-          <Link href="/stamps" className="btn-sticker btn-sticker--mint">
-            Open stamp book
-          </Link>
-        </div>
-        <div className="mt-5 h-3 w-full overflow-hidden rounded-full border-2 border-bodega-ink bg-bodega-cream">
-          <div
-            className="h-full bg-bodega-sun transition-[width] duration-500"
-            style={{ width: total ? `${(collected / total) * 100}%` : "0%" }}
-          />
-        </div>
-        {allCollected && (
-          <p className="mt-4 text-bodega-tomato font-semibold">
-            🎉 You've collected every stamp — head to your profile to claim your
-            unlock.
-          </p>
-        )}
-      </section>
+      <h1 className="mt-10 font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
+        Currently <span className="text-bodega-tomato">catnapping</span>.
+      </h1>
+      <p className="mt-5 max-w-md text-lg text-bodega-ink/80">
+        The Bodega Cats Collective site is currently a work in progress. Check
+        back soon — we&apos;ll be up and purring before you know it.
+      </p>
 
-      {/* How it works */}
-      <section className="mt-16 grid gap-6 md:grid-cols-3">
-        {[
-          {
-            title: "1. Pick your cat",
-            body: "Customize your avatar — colors, accessories, attitude. This is the cat that goes with you on every visit.",
-          },
-          {
-            title: "2. Visit the bodegas",
-            body: "Find them on the map. Each location has its own cat, its own stamp, its own little story.",
-          },
-          {
-            title: "3. Fill the book, unlock the thing",
-            body: "Collect every stamp and the collective opens up something just for you.",
-          },
-        ].map((card) => (
-          <div
-            key={card.title}
-            className="rounded-2xl border-2 border-bodega-ink bg-white p-5 shadow-sticker"
-          >
-            <h3 className="font-display text-xl font-bold">{card.title}</h3>
-            <p className="mt-2 text-bodega-ink/80">{card.body}</p>
-          </div>
-        ))}
-      </section>
+      <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-bodega-ink/60">
+        🐾 With love, from NYC 🐾
+      </p>
     </div>
+  );
+}
+
+function SleepingCat({ size = 240 }: { size?: number }) {
+  return (
+    <svg
+      viewBox="0 0 240 220"
+      width={size}
+      height={size}
+      role="img"
+      aria-label="A sleeping bodega cat"
+    >
+      <style>{`
+        @keyframes bodegaBreathe {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-3px); }
+        }
+        @keyframes bodegaZzz {
+          0% { opacity: 0; transform: translate(0, 6px) rotate(-6deg); }
+          40% { opacity: 1; }
+          100% { opacity: 0; transform: translate(8px, -20px) rotate(8deg); }
+        }
+        .bodega-cat-body { transform-origin: center; animation: bodegaBreathe 3.4s ease-in-out infinite; }
+        .bodega-z { animation: bodegaZzz 3.4s ease-in-out infinite; transform-origin: center; }
+        .bodega-z--2 { animation-delay: 1.1s; }
+        .bodega-z--3 { animation-delay: 2.2s; }
+      `}</style>
+
+      {/* Zzz's floating above */}
+      <g fill="#1d1b1a" fontFamily="ui-serif, Georgia, serif" fontWeight="700">
+        <text x="160" y="40" fontSize="22" className="bodega-z">z</text>
+        <text x="172" y="28" fontSize="28" className="bodega-z bodega-z--2">Z</text>
+        <text x="190" y="18" fontSize="34" className="bodega-z bodega-z--3">Z</text>
+      </g>
+
+      {/* Cushion / mat */}
+      <ellipse
+        cx="120"
+        cy="190"
+        rx="100"
+        ry="14"
+        fill="#a8dadc"
+        stroke="#1d1b1a"
+        strokeWidth="3"
+      />
+      <ellipse cx="120" cy="187" rx="80" ry="6" fill="#fdf6e3" opacity="0.6" />
+
+      {/* Body (curled up) */}
+      <g className="bodega-cat-body">
+        <path
+          d="M40,170 Q35,120 80,110 Q130,100 175,120 Q210,135 200,170 Q195,185 120,185 Q55,185 40,170 Z"
+          fill="#f4a261"
+          stroke="#1d1b1a"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        {/* Belly highlight */}
+        <path
+          d="M70,170 Q90,150 130,150 Q170,150 185,170 Z"
+          fill="#fdf6e3"
+          opacity="0.7"
+        />
+
+        {/* Tail curled around */}
+        <path
+          d="M195,160 Q230,150 220,180 Q210,200 180,180"
+          fill="#f4a261"
+          stroke="#1d1b1a"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M195,160 Q230,150 220,180 Q210,200 180,180"
+          fill="none"
+          stroke="#e76f51"
+          strokeWidth="1.5"
+          opacity="0.5"
+        />
+
+        {/* Ears */}
+        <polygon
+          points="68,118 78,92 92,114"
+          fill="#f4a261"
+          stroke="#1d1b1a"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <polygon
+          points="108,110 122,88 132,112"
+          fill="#f4a261"
+          stroke="#1d1b1a"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <polygon points="74,114 80,100 88,113" fill="#ffd6e0" />
+        <polygon points="114,108 122,96 128,110" fill="#ffd6e0" />
+
+        {/* Head */}
+        <ellipse
+          cx="100"
+          cy="135"
+          rx="42"
+          ry="36"
+          fill="#f4a261"
+          stroke="#1d1b1a"
+          strokeWidth="3"
+        />
+
+        {/* Cheeks */}
+        <circle cx="72" cy="148" r="6" fill="#ffd6e0" opacity="0.9" />
+        <circle cx="128" cy="148" r="6" fill="#ffd6e0" opacity="0.9" />
+
+        {/* Closed sleeping eyes (gentle arcs) */}
+        <path
+          d="M80,138 Q86,134 92,138"
+          stroke="#1d1b1a"
+          strokeWidth="2.5"
+          fill="none"
+          strokeLinecap="round"
+        />
+        <path
+          d="M108,138 Q114,134 120,138"
+          stroke="#1d1b1a"
+          strokeWidth="2.5"
+          fill="none"
+          strokeLinecap="round"
+        />
+
+        {/* Nose */}
+        <path
+          d="M96,150 Q100,155 104,150 Q102,154 100,155 Q98,154 96,150 Z"
+          fill="#e76f51"
+          stroke="#1d1b1a"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+
+        {/* Tiny smile */}
+        <path
+          d="M100,155 Q100,160 94,160"
+          stroke="#1d1b1a"
+          strokeWidth="2"
+          fill="none"
+          strokeLinecap="round"
+        />
+        <path
+          d="M100,155 Q100,160 106,160"
+          stroke="#1d1b1a"
+          strokeWidth="2"
+          fill="none"
+          strokeLinecap="round"
+        />
+
+        {/* Whiskers */}
+        <g
+          stroke="#1d1b1a"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          opacity="0.8"
+        >
+          <line x1="60" y1="150" x2="76" y2="151" />
+          <line x1="60" y1="156" x2="76" y2="155" />
+          <line x1="140" y1="150" x2="124" y2="151" />
+          <line x1="140" y1="156" x2="124" y2="155" />
+        </g>
+
+        {/* Tucked paws */}
+        <ellipse
+          cx="120"
+          cy="175"
+          rx="14"
+          ry="8"
+          fill="#f4a261"
+          stroke="#1d1b1a"
+          strokeWidth="2.5"
+        />
+        <ellipse
+          cx="150"
+          cy="175"
+          rx="14"
+          ry="8"
+          fill="#f4a261"
+          stroke="#1d1b1a"
+          strokeWidth="2.5"
+        />
+      </g>
+    </svg>
   );
 }
