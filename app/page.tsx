@@ -1,7 +1,7 @@
 export default function HomePage() {
   return (
     <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-2xl flex-col items-center justify-center px-4 pb-16 text-center">
-      <p className="mb-4 inline-block rounded-full border-2 border-bodega-ink/20 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-widest text-bodega-ink/70">
+      <p className="mb-10 inline-block rounded-full border-2 border-bodega-ink/20 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-widest text-bodega-ink/70">
         Bodega Cats Collective
       </p>
 
