@@ -20,9 +20,6 @@ export default function RootLayout({
       <body className="paper-bg min-h-screen font-body">
         {/* <Navigation /> */}
         <main>{children}</main>
-        <footer className="mt-12 border-t-2 border-bodega-ink/20 py-8 text-center text-sm text-bodega-ink/60">
-          Made with love for the bodega cats of NYC.
-        </footer>
       </body>
     </html>
   );
