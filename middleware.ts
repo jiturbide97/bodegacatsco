@@ -1,15 +1,18 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-// While the site is under construction, every page should show the
-// "currently catnapping" homepage. We rewrite (not redirect) so the
-// URL the visitor typed is preserved but the homepage content is rendered.
+// While the site is under construction, every page shows the
+// "currently catnapping" homepage — except /live, where the actual
+// site is viewable. We rewrite (not redirect) so the URL the visitor
+// typed is preserved but the homepage content is rendered.
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // Only rewrite app routes — let Next internals and static files through.
+  // Let the live preview, Next internals, and static files through.
   if (
     pathname === "/" ||
+    pathname === "/live" ||
+    pathname.startsWith("/live/") ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
     pathname.includes(".") // favicon.ico, images, etc.

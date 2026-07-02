@@ -33,7 +33,7 @@ export default function StampsPage() {
       </section>
 
       <div className="mt-8 flex justify-center">
-        <Link href="/map" className="btn-sticker">
+        <Link href="/live/map" className="btn-sticker">
           Open the map →
         </Link>
       </div>

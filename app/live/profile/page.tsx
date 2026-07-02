@@ -44,10 +44,10 @@ export default function ProfilePage() {
             {collected} of {total} stamps collected.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/customize" className="btn-sticker">
+            <Link href="/live/customize" className="btn-sticker">
               Customize cat
             </Link>
-            <Link href="/map" className="btn-sticker btn-sticker--ghost">
+            <Link href="/live/map" className="btn-sticker btn-sticker--ghost">
               Find more bodegas
             </Link>
           </div>
